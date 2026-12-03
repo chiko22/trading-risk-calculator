@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trading Risk Calculator v1.1 — Итерация 5</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<main class="app">
+  <header><p class="eyebrow">XAUUSD / RISK MANAGEMENT</p><h1>Калькулятор риска</h1><p class="muted">Trading Risk Calculator v1.1 — Итерация 5</p></header>
+  <div class="layout">
+    <form id="risk-form" class="panel" novalidate>
+      <h2>Параметры сделки</h2>
+      <div class="fields">
+        <label>Депозит, USD<input name="deposit" type="number" min="0" step="any" value="10000" required></label>
+        <label>Риск, %<input name="risk" type="number" min="0" max="100" step="any" value="0.5" required></label>
+        <label>Направление<select name="direction"><option>BUY</option><option>SELL</option></select></label>
+        <label>Risk/Reward<select name="rr"><option value="1">1:1</option><option value="2" selected>1:2</option><option value="3">1:3</option><option value="4">1:4</option></select></label>
+        <label>Цена входа<input name="entry" type="number" min="0" step="any" value="4000" required></label>
+        <label>Stop Loss<input name="stop" type="number" min="0" step="any" value="3995" required></label>
+        <label>Размер контракта, унций<input name="contract" type="number" min="0" step="any" value="100" required></label>
+        <label>Шаг лота<input name="step" type="number" min="0" step="any" value="0.01" required></label>
+      </div>
+      <div class="risk-presets" role="group" aria-label="Быстрый выбор риска">
+        <button type="button" data-risk="0.25" aria-pressed="false">0.25%</button>
+        <button type="button" data-risk="0.5" aria-pressed="false">0.5%</button>
+        <button type="button" data-risk="1" aria-pressed="false">1%</button>
+        <button type="button" data-risk="2" aria-pressed="false">2%</button>
+      </div>
+      <button type="submit">Рассчитать позицию</button>
+      <button type="button" id="reset-settings" class="secondary">Сбросить параметры</button>
+      <p id="error" class="loss" role="alert" hidden></p>
+      <p id="storage-status" class="muted" role="status" aria-live="polite"></p>
+    </form>
+    <section class="panel" aria-labelledby="result-title">
+      <h2 id="result-title">Результат</h2>
+      <div id="results" aria-live="polite">
+        <p class="muted">Размер позиции, lot</p><output id="lot" class="big">—</output>
+        <dl>
+          <div><dt>Допустимый риск</dt><dd id="budget">—</dd></div>
+          <div><dt>Расстояние до SL</dt><dd id="distance">—</dd></div>
+          <div><dt>Take Profit</dt><dd id="tp">—</dd></div>
+          <div><dt>Фактический риск</dt><dd id="actual" class="loss">—</dd></div>
+          <div><dt>Фактический риск, %</dt><dd id="percent" class="loss">—</dd></div>
+          <div><dt>Потенциальная прибыль</dt><dd id="profit" class="gain">—</dd></div>
+        </dl>
+        <p id="status" role="status" class="muted"></p>
+        <div id="chart-panel" class="trade-chart-panel" hidden>
+          <h3>Схема позиции</h3>
+          <svg id="trade-chart" viewBox="0 0 320 430" role="img" aria-labelledby="trade-chart-title trade-chart-description"></svg>
+          <p class="chart-note muted">Пропорции уровней сделки. Не рыночный график.</p>
+        </div>
+        <p id="chart-status" class="muted" role="status"></p>
+        <button type="button" id="copy-results" class="secondary" disabled>Копировать результаты</button>
+        <p id="copy-status" class="muted" role="status" aria-live="polite"></p>
+        <div id="manual-copy" hidden>
+          <label for="copy-text">Текст для ручного копирования</label>
+          <textarea id="copy-text" rows="14" readonly></textarea>
+        </div>
+      </div>
+    </section>
+  </div>
+  <footer>Расчёт не учитывает спред, комиссии, проскальзывание, маржу и ограничения брокера. Шаг лота считается также минимальным лотом; проверьте спецификацию XAUUSD у брокера.</footer>
+</main>
+</body>
+</html>

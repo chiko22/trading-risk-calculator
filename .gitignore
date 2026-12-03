@@ -1,0 +1,31 @@
+
+# Operating system
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Local editor settings
+.vscode/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+.venv/
+
+# Generated files
+__pycache__/
+*.pyc
+*.log
+coverage/
+
+# Local archives and databases
+*.zip
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
