@@ -15,5 +15,3 @@ Rules:
 - Never commit passwords or API keys.
 
 Lesson 4: first branch created successfully.
-
-Temporary incorrect instruction.
