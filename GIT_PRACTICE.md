@@ -4,8 +4,7 @@ Project: Trading Risk Calculator v1.1
 
 Lesson: Git and GitHub
 
-Goal: Learn Git branches.
-Goal: Learn Git commits.
+Goal: Learn Git commits and branches.
 
 Rules:
 
